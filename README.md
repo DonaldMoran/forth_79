@@ -45,20 +45,32 @@ a clean, error-free installation:
 # Clone the repository
 git clone https://github.com/DonaldMoran/forth_79.git
 cd forth_79
-
-# Easy mode (auto-creates venv and blocks.fb)
-./run.sh # For linux
-or
-run.bat # For Windows
 ```
 
-Manual setup:
+# Linux Easy mode (auto-creates venv and blocks.fb)
+```sh
+./run.sh
+```
+or
+# Windows Easy mode (auto-creates venv and blocks.fb)
+```sh
+run.bat
+```
+
+# Manual setup:
 ```sh
 python3 -m venv venv
+```
+## Linux
+```sh
 source venv/bin/activate
+```
+## Windows
+```sh
 pip install -r requirements.txt
-
+```
 # Creates data/blocks.fb
+```sh
 python3 src/mkblocks.py
 
 python3 src/main.py
