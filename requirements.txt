@@ -1,8 +1,6 @@
 # Forth-79 dependencies
-getch>=1.0.0
+# getch is Unix-only (Linux/macOS); Windows uses built-in msvcrt
+getch>=1.0.0; sys_platform != 'win32'
 
 # For building executables (optional)
 pyinstaller>=6.0.0
-
-# For Windows compatibility (optional, but recommended)
-# pyreadline3  # Uncomment for Windows if needed

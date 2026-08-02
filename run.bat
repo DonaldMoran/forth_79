@@ -5,12 +5,11 @@ set SCRIPT_DIR=%~dp0
 cd /d "%SCRIPT_DIR%"
 
 if not exist "venv" (
-    echo Virtual environment not found.
     echo Creating virtual environment...
     python -m venv venv
     call venv\Scripts\activate.bat
-    echo Installing dependencies...
-    pip install -r requirements.txt
+    echo Installing dependencies (this may take a moment)...
+    pip install -r requirements.txt >nul 2>&1
 ) else (
     call venv\Scripts\activate.bat
 )
@@ -20,4 +19,7 @@ if not exist "data\blocks.fb" (
     python src\mkblocks.py
 )
 
-python src\main.py %*
+echo Starting fig-FORTH 79...
+echo Type 'bye' to exit
+echo.
+python src\main.py

@@ -6,6 +6,18 @@ Single‑file implementation with a block‑screen editor written in FORTH itsel
 
 ---
 
+# Defining Custom Words
+
+You can extend the Forth environment by defining your own words. For example, to clear the terminal screen:
+forth
+
+```sh
+: PAGE  27 EMIT 91 EMIT 50 EMIT 74 EMIT 27 EMIT 91 EMIT 72 EMIT ;
+```
+This sends the ANSI escape sequence to clear the screen and move the cursor home. After defining it, simply type PAGE to clear the terminal.
+
+---
+
 ## Compliance
 
 | Component | Status |
@@ -19,11 +31,19 @@ Extra words beyond the standard: `.S`, `BYE`, `CHAR`, `HEX`, `SEE`, `U<`, `VLIST
 
 ---
 
+## Windows Installation
+
+On Windows, the `getch` package is automatically skipped during installation 
+(since Windows has built-in keyboard input support via `msvcrt`). You'll see 
+a clean, error-free installation:
+
+---
+
 ## Quick Start
 
 ```sh
 # Clone the repository
-git clone git@github.com:DonaldMoran/forth_79.git
+git clone https://github.com/DonaldMoran/forth_79.git
 cd forth_79
 
 # Easy mode (auto-creates venv and blocks.fb)
