@@ -27,7 +27,9 @@ git clone git@github.com:DonaldMoran/forth_79.git
 cd forth_79
 
 # Easy mode (auto-creates venv and blocks.fb)
-./run.sh
+./run.sh # For linux
+or
+run.bat # For Windows
 ```
 
 Manual setup:
@@ -43,7 +45,7 @@ python3 src/main.py
 ```
 
 Load the editor:
-Inside forth
+
 ```forth
 70 LOAD
 ```
@@ -89,20 +91,19 @@ To also remove the virtual environment:
 CLEAN_VENV=1 ./scripts/linux/uninstall.sh
 ```
 
-Desktop Launcher
+Desktop Launcher for linux
 
 The generated forth79.desktop is a local .desktop file with usage comments at the top.
 It works in-place (double‑click or gtk-launch forth79.desktop).
 
 To add it to your system application menu:
-sh
 
-# Per user:
-``sh
+## Per user:
+```sh
 cp forth79.desktop ~/.local/share/applications/
 ```
 
-# System-wide:
+## System-wide:
 ```sh
 sudo cp forth79.desktop /usr/share/applications/
 ```
